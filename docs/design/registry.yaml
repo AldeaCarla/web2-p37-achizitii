@@ -1,3 +1,23 @@
 # kind: foundation | component | screen
 # status: draft | approved | implemented | deprecated
-designs: []
+designs:
+  - id: DS-p37-home
+    kind: screen
+    source: ../../app/page.tsx
+    design_ref: mocks/DS-p37-home.html
+    status: implemented
+    screenshots:
+      - screens/DS-p37-home.light.png
+      - screens/DS-p37-home.dark.png
+      - screens/DS-p37-home.mobile.light.png
+      - screens/DS-p37-home.mobile.dark.png
+  - id: DS-p37-login
+    kind: screen
+    source: ../../app/login/page.tsx
+    design_ref: mocks/DS-p37-login.html
+    status: implemented
+    screenshots:
+      - screens/DS-p37-login.light.png
+      - screens/DS-p37-login.dark.png
+      - screens/DS-p37-login.mobile.light.png
+      - screens/DS-p37-login.mobile.dark.png

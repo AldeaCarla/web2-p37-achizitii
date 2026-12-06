@@ -1,0 +1,115 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: p37_ci
+          POSTGRES_PASSWORD: p37_ci_local_fixture
+          POSTGRES_DB: p37_ci
+        options: >-
+          --health-cmd "pg_isready -U p37_ci -d p37_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+        ports:
+          - 5432:5432
+    env:
+      DATABASE_URL: postgresql://p37_ci:p37_ci_local_fixture@127.0.0.1:5432/p37_ci
+      BETTER_AUTH_URL: http://127.0.0.1:3100
+      TEST_BASE_URL: http://127.0.0.1:3100
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Set ephemeral demo credentials
+        run: |
+          auth_secret=$(openssl rand -hex 32)
+          demo_password=$(openssl rand -hex 24)
+          echo "::add-mask::$auth_secret"
+          echo "::add-mask::$demo_password"
+          {
+            echo "BETTER_AUTH_SECRET=$auth_secret"
+            echo "SMOKE_DEMO_EMAIL=demo@example.test"
+            echo "SMOKE_DEMO_PASSWORD=$demo_password"
+          } >> "$GITHUB_ENV"
+      - name: Install dependencies
+        run: npm ci
+      - name: Check ledger
+        run: python3 docs/agents/tools/ledger-lint.py
+      - name: Generate Prisma client
+        run: npm run db:generate
+      - name: Check code
+        run: |
+          npm run lint
+          npm run typecheck
+          npm test
+          npm audit --omit=dev --audit-level=high
+      - name: Apply migrations and prepare the test account
+        run: |
+          npm run db:migrate
+          npm run db:migrate
+          npm run db:seed-demo
+      - name: Build
+        run: npm run build
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Verify the application on PostgreSQL
+        run: |
+          npm run start -- --hostname 127.0.0.1 --port 3100 > "$RUNNER_TEMP/p37.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do
+            if curl --fail --silent "$TEST_BASE_URL/health" >/dev/null; then
+              npm run test:integration
+              npm run test:e2e
+              exit
+            fi
+            sleep 1
+          done
+          cat "$RUNNER_TEMP/p37.log"
+          exit 1
+
+  deploy:
+    needs: checks
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency:
+      group: render-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Deploy the verified commit
+        run: node scripts/deploy-render.mjs
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+          RENDER_SERVICE_ID: ${{ vars.RENDER_SERVICE_ID }}
+      - name: Verify the public release
+        run: scripts/smoke.sh "$PUBLIC_ORIGIN"
+        env:
+          PUBLIC_ORIGIN: ${{ vars.PUBLIC_ORIGIN }}
+          SMOKE_DEMO_EMAIL: ${{ secrets.SMOKE_DEMO_EMAIL }}
+          SMOKE_DEMO_PASSWORD: ${{ secrets.SMOKE_DEMO_PASSWORD }}

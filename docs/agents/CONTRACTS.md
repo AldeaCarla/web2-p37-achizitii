@@ -9,11 +9,16 @@
 <!-- graffino-agentic:end -->
 
 ## Index
-
+- C-001 · Readiness endpoint · provided
 
 ## Provided
 
-None defined.
+### C-001 · Readiness endpoint
+- **Status:** approved
+- **Interface:** GET /health. Responds with 200 and `{"status":"ok"}`, or 503 and `{"status":"unavailable"}`.
+- **Evidence:** app/health/route.ts and tests/integration/health.test.mjs.
+- **Consumers:** Render and scripts/smoke.sh.
+- **Rules:** Query PostgreSQL with a timeout. Disable caching and omit infrastructure details.
 
 ## Consumed
 

@@ -97,22 +97,25 @@ python3 docs/agents/tools/ledger-lint.py --fix
 python3 docs/agents/tools/ledger-lint.py
 ```
 
-These application commands are proposed and were not run because the application and its configuration are absent.
+Run application commands with the configured PostgreSQL environment. See
+`docs/DEPLOY.md` for Render startup, test credentials and delivery evidence.
 
-```text
+```bash
 npm ci
+npm run db:generate
+npm run db:migrate
 npm run dev
 npm run build
 npm run lint
 npm run typecheck
-npm run test
+npm test
 npm run test:integration
 npm run test:e2e
-npm audit --omit=dev
-docker compose up -d
+npm audit --omit=dev --audit-level=high
+node scripts/capture-design.mjs http://127.0.0.1:3100
 ```
 
-Playwright screenshots are required for UI changes. The screenshot command and viewport sizes are open in the ledger.
+Playwright design captures cover desktop and mobile, in light and dark.
 
 ## 3. Layout
 
