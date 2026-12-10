@@ -14,6 +14,8 @@
 - D-005 · Evaluate the proposed web stack · _proposed_
 - D-006 · Evaluate data coverage for 2024–2025 · _proposed_
 - D-007 · Evaluate batched imports and indexed queries · _proposed_
+- D-008 · Start the P37 pilot on Render Free
+- D-009 · Use the approved P37 visual identity
 
 ## D-001 · Identify firms by CUI first
 - **Status:** approved
@@ -70,3 +72,15 @@
 - **Why:** Imports must support hundreds of thousands of records.
 - **Evidence:** docs/agents/ARCHITECTURE.md
 - **Source:** user · confidence high
+
+## D-008 · Start the P37 pilot on Render Free
+- **Status:** approved
+- **Rule:** Use Render Free for the initial HTTPS milestone with a zero-dollar budget.
+- **Why:** The milestone can run independently of the laptop within the current budget.
+- **Evidence:** docs/DEPLOY.md and the student's approval of the revised plan.
+
+## D-009 · Use the approved P37 visual identity
+- **Status:** approved
+- **Rule:** Use the approved lila, deep violet and satin gold tokens and the responsive P37 mockups.
+- **Why:** The student approved the palette, typography, identity and responsive layout.
+- **Evidence:** docs/design/DESIGN.md and both approved mockups in docs/design/mocks/.

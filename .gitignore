@@ -29,3 +29,10 @@ playwright/.cache/
 !.claude/skills/
 !.claude/agents/
 .claude/worktrees/
+
+# Generated Next.js and Prisma definitions
+next-env.d.ts
+/generated/
+
+# Local draft design previews
+/build/design-preview/

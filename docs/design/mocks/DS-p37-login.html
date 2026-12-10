@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Autentificare | P37</title>
+  <link rel="stylesheet" href="p37.css">
+  <script src="p37-preview.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#continut">Treci la conținut</a>
+  <header>
+    <nav class="shell" aria-label="Navigare principală">
+      <a class="brand" href="DS-p37-home.html"><span class="mark" aria-hidden="true"></span>P37 · Achiziții publice</a>
+      <label class="theme">Temă
+        <select data-theme-select>
+          <option value="auto">Sistem</option><option value="light">Deschisă</option><option value="dark">Întunecată</option>
+        </select>
+      </label>
+    </nav>
+  </header>
+  <main class="shell login-main" id="continut">
+    <div class="login-stack">
+      <a class="back" href="DS-p37-home.html">← Înapoi la homepage</a>
+      <section class="panel" aria-labelledby="titlu">
+        <h1 id="titlu">Autentificare</h1>
+        <p class="login-intro">Introdu adresa de e-mail și parola contului tău.</p>
+        <form data-preview-form novalidate>
+          <p class="error" id="login-error" role="alert" hidden>Autentificarea nu a reușit. Verifică datele și încearcă din nou.</p>
+          <div class="field">
+            <label for="email">Adresă de e-mail</label>
+            <input id="email" type="email" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label for="password">Parolă</label>
+            <div class="password-row">
+              <input id="password" type="password" autocomplete="current-password" required>
+              <button class="password-toggle" type="button" aria-controls="password" aria-label="Afișează parola">Afișează</button>
+            </div>
+          </div>
+          <button class="primary" type="submit">Intră în cont</button>
+          <p class="status" role="status" hidden>Se verifică datele de autentificare…</p>
+        </form>
+      </section>
+    </div>
+  </main>
+  <footer><div class="shell">P37 · Tehnologii Web II</div></footer>
+</body>
+</html>
