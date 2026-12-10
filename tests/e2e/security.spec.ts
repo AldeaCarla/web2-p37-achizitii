@@ -37,18 +37,6 @@ test("invalid credentials do not authenticate the browser", async ({ page }) => 
   expect((await page.request.get("/api/session")).status()).toBe(401);
 });
 
-test("failed login attempts are rate limited even when forwarding headers vary", async ({ request, baseURL }) => {
-  const email = `limit-${crypto.randomUUID()}@example.test`;
-  const origin = new URL(baseURL!).origin;
-  for (let attempt = 1; attempt <= 6; attempt++) {
-    const response = await request.post("/api/auth/sign-in/email", {
-      headers: { origin, "x-forwarded-for": `192.0.2.${attempt}` },
-      data: { email, password: "invalid-login-test-only" },
-    });
-    expect(response.status()).toBe(attempt === 6 ? 429 : 401);
-  }
-});
-
 test("public signup cannot create accounts or assign roles", async ({ request, baseURL }) => {
   const response = await request.post("/api/auth/sign-up/email", {
     headers: { origin: new URL(baseURL!).origin },

@@ -23,6 +23,7 @@
 - Q-012 · Which application scripts and CI checks are required?
 - Q-013 · Which import and query performance targets will we verify?
 - Q-014 · What authorization covers public redistribution of the installed Graffino files?
+- Q-015 · Should login throttling enforce a limit across any rolling 60-second interval?
 
 ## Q-001 · What does the councillor need to find out?
 - **Status:** open
@@ -107,3 +108,13 @@
 - **Blocks:** Publishing the current P37 history to a public GitHub repository
 - **Who answers:** Student
 - **Investigation:** Confirm the permission for installed templates, adapted skills and the original ledger checker.
+
+## Q-015 · Should login throttling enforce a limit across any rolling 60-second interval?
+- **Status:** open
+- **Blocks:** A decision on replacing the fixed-minute login counter.
+- **Who answers:** Student
+- **Investigation:** Evaluate whether adjacent fixed windows allow an unacceptable burst for P37.
+  The current limits are five attempts per account and 120 globally per fixed minute.
+  Two adjacent windows can admit up to ten per account and 240 globally across the boundary.
+  Review a sliding window and the effects on storage, concurrency, and legitimate sign-ins.
+- **Evidence:** lib/login-limit.ts:8, lib/login-limit.ts:23, tests/e2e/rate-limiting.spec.ts.
