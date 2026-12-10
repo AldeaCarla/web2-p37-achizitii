@@ -1,0 +1,6 @@
+Data: 10.12.2026
+Ce i-am cerut agentului AI: documentarea interviului, cercetarea surselor oficiale și verificarea datelor.
+Ce rezultate am primit:Documentarea interviului real cu consilierul local.Identificarea surselor oficiale pentru perioada 2024–2025.Descărcarea și verificarea celor 56 de fișiere, însumând 3,91 GB de date reale.Actualizarea documentației DATA.md.Identificarea problemelor de calitate ale datelor.Rezolvarea problemei de deploy automat.Trecerea cu succes a testelor CI și Smoke Test.Integrarea modificărilor în GitHub până la Commit 9.
+Ce am verificat personal: interviul, deciziile, CI și aplicația live.
+Ce am corectat sau respins:Eliminarea aprobării manuale din GitHub Actions pentru ca deploy-ul să se realizeze automat.Corectarea și validarea răspunsurilor din interviu.Evitarea introducerii fișierelor mari în GitHub.Respingerea interpretării datelor incomplete ca valori zero.Amânarea calculării semnalelor de risc până la verificarea corectitudinii datelor.
+Ce am învățat:Cum funcționează CI/CD și deploy-ul automat.Cum se verifică integritatea fișierelor prin SHA-256.Importanța utilizării surselor oficiale și a datelor reale.Identificarea firmelor după CUI, nu doar după denumire.Importanța verificării rezultatelor generate de AI înainte de aprobare.Faptul că un semnal de risc nu reprezintă o dovadă de corupție.
