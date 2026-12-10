@@ -42,7 +42,8 @@
 - **Investigation:** Investigate SEAP/SICAP and ANAF coverage for 2024–2025. Verify publication terms, access, dates and data quality.
   Check coverage of Sibiu County town halls in both years, comparability between years and the fields needed for contract details, filters and risk signals.
   Verify the firms and contracts mentioned in the interview against official sources.
-- **Evidence:** [INTERVIEW.md, section 8](../../INTERVIEW.md#8-verificări-și-feedback-ulterior).
+- **Findings:** 56 selected resources passed integrity checks. Both years have 64 SIRUTA UATs, with 62 unambiguous CIF proposals used in the preliminary profile. Cârța and Gura Râului need manual confirmation. Coverage by event date and late publication remains unresolved.
+- **Evidence:** [INTERVIEW.md, section 8](../../INTERVIEW.md#8-verificări-și-feedback-ulterior) and [preliminary source coverage](../../DATA.md#preliminary-coverage).
 
 ## Q-003 · Which architecture and technology versions fit P37?
 - **Status:** open
@@ -62,7 +63,8 @@
 - **Who answers:** Student
 - **Investigation:** Use source coverage and documented rationale to propose thresholds, windows, eligibility and treatment of missing data.
   Confirm whether contract value is part of the trigger for the recently established firm signal. Question 15 discusses high-value contracts, while the existing requirement lists firm age.
-- **Evidence:** [INTERVIEW.md, questions 11–17](../../INTERVIEW.md#3-întrebări-și-răspunsuri) and [REQUIREMENTS.md](../REQUIREMENTS.md#required-risk-signals).
+- **Findings:** The ADR reports examined lack an identified bidder-count field. The estimate join, ONRC match and annual employee data provide partial coverage. Eligibility, thresholds, windows and treatment of missing data still need approval.
+- **Evidence:** [INTERVIEW.md, questions 11–17](../../INTERVIEW.md#3-întrebări-și-răspunsuri) and [REQUIREMENTS.md](../REQUIREMENTS.md#required-risk-signals) and [risk signal feasibility](../../DATA.md#risk-signal-feasibility).
 
 ## Q-006 · How should entity resolution handle incomplete or ambiguous CUI data?
 - **Status:** open
@@ -134,4 +136,5 @@
 - **Who answers:** Student
 - **Investigation:** Confirm what counts as one contract, which date determines its reporting year and how comparable values are summed.
   Confirm which date or interval the period filter uses. Question 6 refers to the performance period and question 21 refers to awards in 2024 and 2025.
-- **Evidence:** [INTERVIEW.md, questions 6, 9 and 21](../../INTERVIEW.md#3-întrebări-și-răspunsuri) and [D-010](DECISIONS.md#d-010--define-the-scope-and-firm-ranking-for-the-sibiu-procurement-analysis).
+- **Findings:** Of the matched contract report rows, 356 of 481 in 2024 and 229 of 430 in 2025 have a contract date in the export year. Rows may represent lots or multiple winners. The event date, counting unit, deduplication and value allocation remain unresolved.
+- **Evidence:** [INTERVIEW.md, questions 6, 9 and 21](../../INTERVIEW.md#3-întrebări-și-răspunsuri) and [D-010](DECISIONS.md#d-010--define-the-scope-and-firm-ranking-for-the-sibiu-procurement-analysis) and [schema, dates and duplicates](../../DATA.md#schema-dates-and-duplicates).
