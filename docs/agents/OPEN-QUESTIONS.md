@@ -9,7 +9,7 @@
 <!-- graffino-agentic:end -->
 
 ## Index
-- Q-001 · What does the councillor need to find out?
+- Q-001 · What does the councillor need to find out? · _answered_
 - Q-002 · Which public datasets and years provide sufficient coverage?
 - Q-003 · Which architecture and technology versions fit P37?
 - Q-004 · Where should the app and data run?
@@ -24,18 +24,25 @@
 - Q-013 · Which import and query performance targets will we verify?
 - Q-014 · What authorization covers public redistribution of the installed Graffino files?
 - Q-015 · Should login throttling enforce a limit across any rolling 60-second interval?
+- Q-016 · How should the firm ranking and period filter be calculated?
 
 ## Q-001 · What does the councillor need to find out?
-- **Status:** open
+- **Status:** answered
 - **Blocks:** Validation of the central question and user priorities
 - **Who answers:** Student
 - **Investigation:** Document a real interview and review the findings with the student.
+- **Answer (2026-12-10):** „Care sunt firmele care au primit cele mai multe contracte și care este valoarea totală a achizițiilor publice atribuite acestora de primăriile din județul Sibiu, în anii 2024 și 2025?”
+- **Evidence:** [INTERVIEW.md, question 21](../../INTERVIEW.md#3-întrebări-și-răspunsuri).
+- **Confirmed:** 2026-12-10
 
 ## Q-002 · Which public datasets and years provide sufficient coverage?
 - **Status:** open
 - **Blocks:** Source selection, imports and annual comparisons
 - **Who answers:** Student
 - **Investigation:** Investigate SEAP/SICAP and ANAF coverage for 2024–2025. Verify publication terms, access, dates and data quality.
+  Check coverage of Sibiu County town halls in both years, comparability between years and the fields needed for contract details, filters and risk signals.
+  Verify the firms and contracts mentioned in the interview against official sources.
+- **Evidence:** [INTERVIEW.md, section 8](../../INTERVIEW.md#8-verificări-și-feedback-ulterior).
 
 ## Q-003 · Which architecture and technology versions fit P37?
 - **Status:** open
@@ -54,6 +61,8 @@
 - **Blocks:** Risk computation and boundary tests
 - **Who answers:** Student
 - **Investigation:** Use source coverage and documented rationale to propose thresholds, windows, eligibility and treatment of missing data.
+  Confirm whether contract value is part of the trigger for the recently established firm signal. Question 15 discusses high-value contracts, while the existing requirement lists firm age.
+- **Evidence:** [INTERVIEW.md, questions 11–17](../../INTERVIEW.md#3-întrebări-și-răspunsuri) and [REQUIREMENTS.md](../REQUIREMENTS.md#required-risk-signals).
 
 ## Q-006 · How should entity resolution handle incomplete or ambiguous CUI data?
 - **Status:** open
@@ -118,3 +127,11 @@
   Two adjacent windows can admit up to ten per account and 240 globally across the boundary.
   Review a sliding window and the effects on storage, concurrency, and legitimate sign-ins.
 - **Evidence:** lib/login-limit.ts:8, lib/login-limit.ts:23, tests/e2e/rate-limiting.spec.ts.
+
+## Q-016 · How should the firm ranking and period filter be calculated?
+- **Status:** open
+- **Blocks:** Ranking by contract count, annual totals and filtering by period
+- **Who answers:** Student
+- **Investigation:** Confirm what counts as one contract, which date determines its reporting year and how comparable values are summed.
+  Confirm which date or interval the period filter uses. Question 6 refers to the performance period and question 21 refers to awards in 2024 and 2025.
+- **Evidence:** [INTERVIEW.md, questions 6, 9 and 21](../../INTERVIEW.md#3-întrebări-și-răspunsuri) and [D-010](DECISIONS.md#d-010--define-the-scope-and-firm-ranking-for-the-sibiu-procurement-analysis).

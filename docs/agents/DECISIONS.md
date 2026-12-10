@@ -16,6 +16,10 @@
 - D-007 · Evaluate batched imports and indexed queries · _proposed_
 - D-008 · Start the P37 pilot on Render Free
 - D-009 · Use the approved P37 visual identity
+- D-010 · Define the scope and firm ranking for the Sibiu procurement analysis
+- D-011 · Support contract search and dedicated profiles
+- D-012 · Explain the evidence behind each risk signal
+- D-013 · Provide charts, rankings, a procurement graph and CSV export
 
 ## D-001 · Identify firms by CUI first
 - **Status:** approved
@@ -84,3 +88,35 @@
 - **Rule:** Use the approved lila, deep violet and satin gold tokens and the responsive P37 mockups.
 - **Why:** The student approved the palette, typography, identity and responsive layout.
 - **Evidence:** docs/design/DESIGN.md and both approved mockups in docs/design/mocks/.
+
+## D-010 · Define the scope and firm ranking for the Sibiu procurement analysis
+- **Status:** approved
+- **Date:** 2026-12-10
+- **Rule:** Centralize public procurement data for Sibiu County for 2024–2025 and allow comparison between the two years. For the main interview question, rank firms by contract count and show the total procurement value awarded to each firm by town halls in Sibiu County. Use Roșia commune as the starting point for evaluating usefulness.
+- **Why:** The interview confirmed the need to find procurement records in one place and compare the two years.
+- **Evidence:** [INTERVIEW.md, questions 4, 5, 8 and 21](../../INTERVIEW.md#3-întrebări-și-răspunsuri) and [section 6](../../INTERVIEW.md#6-decizii-pentru-dezvoltarea-aplicației).
+- **Confirmed:** 2026-12-10
+
+## D-011 · Support contract search and dedicated profiles
+- **Status:** approved
+- **Date:** 2026-12-10
+- **Rule:** Show the contract value, awarded firm, contracting authority, subject and performance period. Support search and filtering by firm name, institution, locality, period, contract value and procurement type. Provide dedicated pages for firms and contracting authorities.
+- **Why:** The interview identified the information needed to find and inspect a contract without searching through multiple documents.
+- **Evidence:** [INTERVIEW.md, questions 6, 7 and 9](../../INTERVIEW.md#3-întrebări-și-răspunsuri).
+- **Confirmed:** 2026-12-10
+
+## D-012 · Explain the evidence behind each risk signal
+- **Status:** approved
+- **Date:** 2026-12-10
+- **Rule:** For each of the six risk signals, show an explanation and the information used to calculate it. Present signals as indicators for further review under D-003.
+- **Why:** The interview confirmed that signals are useful when the reader can understand and check the basis for them.
+- **Evidence:** [INTERVIEW.md, questions 11–17](../../INTERVIEW.md#3-întrebări-și-răspunsuri) and [section 6](../../INTERVIEW.md#6-decizii-pentru-dezvoltarea-aplicației).
+- **Confirmed:** 2026-12-10
+
+## D-013 · Provide charts, rankings, a procurement graph and CSV export
+- **Status:** approved
+- **Date:** 2026-12-10
+- **Rule:** Provide charts, rankings, a contracting authority–firm graph and CSV export.
+- **Why:** The interview confirmed the usefulness of visualizing procurement relationships and downloading data.
+- **Evidence:** [INTERVIEW.md, questions 18 and 19](../../INTERVIEW.md#3-întrebări-și-răspunsuri).
+- **Confirmed:** 2026-12-10
